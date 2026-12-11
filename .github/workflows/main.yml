@@ -20,6 +20,7 @@ jobs:
           npm install @capacitor/core@5 @capacitor/cli@5 @capacitor/android@5
           npx cap add android
           npx cap sync android
+          sed -i 's/<application/<uses-permission android:name="android.permission.RECORD_AUDIO" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
       - name: Build Debug APK
         working-directory: android
         run: |
