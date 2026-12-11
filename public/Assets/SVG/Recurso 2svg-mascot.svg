@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Capa_2" data-name="Capa 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 97.09 97.09">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: none;
+        stroke: #000;
+        stroke-linecap: round;
+        stroke-miterlimit: 10;
+        stroke-width: 4px;
+      }
+
+      .cls-2 {
+        fill: #fbfbfb;
+      }
+
+      .cls-3 {
+        fill: #fdc45b;
+      }
+    </style>
+  </defs>
+  <g id="Capa_2-2" data-name="Capa 2">
+    <rect class="cls-3" x="10.14" y="10.14" width="76.8" height="76.8" rx="13.91" ry="13.91" transform="translate(-20.11 48.54) rotate(-45)"/>
+    <path class="cls-1" d="M44.18,29.75s-6.3-8.47-13.04-1.09"/>
+    <path class="cls-1" d="M67.27,28.67s-6.3-8.47-13.04-1.09"/>
+    <path class="cls-1" d="M44.18,66.31s5.1,5.1,13.3,0"/>
+    <path class="cls-1" d="M55.98,64.21s3.6,1.47,2.4,4.33"/>
+    <ellipse class="cls-2" cx="36.94" cy="40.06" rx="10.1" ry="13.25"/>
+    <ellipse cx="36.94" cy="40.06" rx="4.8" ry="6.45"/>
+    <ellipse class="cls-2" cx="60.14" cy="38.26" rx="10.1" ry="13.25"/>
+    <ellipse cx="60.14" cy="38.26" rx="4.8" ry="6.45"/>
+  </g>
+</svg>

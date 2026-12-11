@@ -1,0 +1,12 @@
+{
+  "appId": "com.javier.orbi",
+  "appName": "ORBI",
+  "webDir": "public",
+  "server": {
+    "url": "https://asistente-javier.netlify.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

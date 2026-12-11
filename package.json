@@ -1,0 +1,22 @@
+{
+  "name": "asistente-javier-os",
+  "version": "1.0.0",
+  "description": "Asistente Personal IA de Javier conectado a Gemini, Trello, Google Sheets, Calendar, Telegram y WhatsApp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "node-cron": "^3.0.3",
+    "pngjs": "^7.0.0",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "@netlify/mcp": "^1.21.0"
+  }
+}

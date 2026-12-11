@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="orbiBody" x1="18%" y1="8%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="58%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="orbiVisor" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040711" />
+      <stop offset="60%" stop-color="#0B1222" />
+      <stop offset="100%" stop-color="#151F38" />
+    </linearGradient>
+    <linearGradient id="orbiBezel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="orbiMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CBD5E1" />
+      <stop offset="50%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+    <radialGradient id="orbiAntennaCore" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="40%" stop-color="#FB923C" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </radialGradient>
+    <radialGradient id="orbiAntennaHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF7A00" stop-opacity="0.85" />
+      <stop offset="60%" stop-color="#F97316" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g transform="rotate(8 120 140)">
+    <!-- Feet -->
+    <g transform="translate(88, 214)">
+      <path d="M 17 0 L 16.67 4.39 L 15.66 6.39 L 13.95 7.79 L 11.44 8.75 L 7.85 9.31 L 0 9.5 L -7.85 9.31 L -11.44 8.75 L -13.95 7.79 L -15.66 6.39 L -16.67 4.39 L -17 0 L -16.67 -4.39 L -15.66 -6.39 L -13.95 -7.79 L -11.44 -8.75 L -7.85 -9.31 L 0 -9.5 L 7.85 -9.31 L 11.44 -8.75 L 13.95 -7.79 L 15.66 -6.39 L 16.67 -4.39 Z" fill="#1E293B" stroke="#475569" stroke-width="2" />
+      <rect x="-10" y="3.5" width="20" height="3" rx="1.5" fill="#FB923C" />
+    </g>
+    <g transform="translate(152, 214)">
+      <path d="M 17 0 L 16.67 4.39 L 15.66 6.39 L 13.95 7.79 L 11.44 8.75 L 7.85 9.31 L 0 9.5 L -7.85 9.31 L -11.44 8.75 L -13.95 7.79 L -15.66 6.39 L -16.67 4.39 L -17 0 L -16.67 -4.39 L -15.66 -6.39 L -13.95 -7.79 L -11.44 -8.75 L -7.85 -9.31 L 0 -9.5 L 7.85 -9.31 L 11.44 -8.75 L 13.95 -7.79 L 15.66 -6.39 L 16.67 -4.39 Z" fill="#1E293B" stroke="#475569" stroke-width="2" />
+      <rect x="-10" y="3.5" width="20" height="3" rx="1.5" fill="#FB923C" />
+    </g>
+
+    <!-- Arms (Curious pose) -->
+    <g transform="translate(49, 145) rotate(26)">
+      <path d="M 10 17 L 9.8 26.24 L 9.21 30.46 L 8.2 33.41 L 6.73 35.42 L 4.62 36.61 L 0 37 L -4.62 36.61 L -6.73 35.42 L -8.2 33.41 L -9.21 30.46 L -9.8 26.24 L -10 17 L -9.8 7.76 L -9.21 3.54 L -8.2 0.59 L -6.73 -1.42 L -4.62 -2.61 L 0 -3 L 4.62 -2.61 L 6.73 -1.42 L 8.2 0.59 L 9.21 3.54 L 9.8 7.76 Z" fill="url(#orbiBody)" stroke="#64748B" stroke-width="2.2" />
+    </g>
+    <g transform="translate(191, 145) rotate(-52)">
+      <path d="M 10 17 L 9.8 26.24 L 9.21 30.46 L 8.2 33.41 L 6.73 35.42 L 4.62 36.61 L 0 37 L -4.62 36.61 L -6.73 35.42 L -8.2 33.41 L -9.21 30.46 L -9.8 26.24 L -10 17 L -9.8 7.76 L -9.21 3.54 L -8.2 0.59 L -6.73 -1.42 L -4.62 -2.61 L 0 -3 L 4.62 -2.61 L 6.73 -1.42 L 8.2 0.59 L 9.21 3.54 L 9.8 7.76 Z" fill="url(#orbiBody)" stroke="#64748B" stroke-width="2.2" />
+    </g>
+
+    <!-- Ears -->
+    <g transform="translate(44, 132)">
+      <path d="M 8.5 0 L 8.33 8.13 L 7.81 11.97 L 6.93 14.68 L 5.65 16.54 L 3.84 17.64 L 0 18 L -3.84 17.64 L -5.65 16.54 L -6.93 14.68 L -7.81 11.97 L -8.33 8.13 L -8.5 0 L -8.33 -8.13 L -7.81 -11.97 L -6.93 -14.68 L -5.65 -16.54 L -3.84 -17.64 L 0 -18 L 3.84 -17.64 L 5.65 -16.54 L 6.93 -14.68 L 7.81 -11.97 L 8.33 -8.13 Z" fill="url(#orbiMetal)" stroke="#475569" stroke-width="2" />
+      <rect x="-3.5" y="-7.5" width="2.8" height="15" rx="1.4" fill="#FB923C" />
+    </g>
+    <g transform="translate(196, 132)">
+      <path d="M 8.5 0 L 8.33 8.13 L 7.81 11.97 L 6.93 14.68 L 5.65 16.54 L 3.84 17.64 L 0 18 L -3.84 17.64 L -5.65 16.54 L -6.93 14.68 L -7.81 11.97 L -8.33 8.13 L -8.5 0 L -8.33 -8.13 L -7.81 -11.97 L -6.93 -14.68 L -5.65 -16.54 L -3.84 -17.64 L 0 -18 L 3.84 -17.64 L 5.65 -16.54 L 6.93 -14.68 L 7.81 -11.97 L 8.33 -8.13 Z" fill="url(#orbiMetal)" stroke="#475569" stroke-width="2" />
+      <rect x="0.7" y="-7.5" width="2.8" height="15" rx="1.4" fill="#FB923C" />
+    </g>
+
+    <!-- Main Superellipse Body -->
+    <path d="M 192.52 140 L 192.77 160.62 L 192.4 169.62 L 191.61 176.51 L 190.42 182.22 L 188.81 187.12 L 186.79 191.37 L 184.35 195.09 L 181.46 198.33 L 178.09 201.13 L 174.21 203.52 L 169.75 205.52 L 164.6 207.14 L 158.58 208.4 L 151.3 209.29 L 141.79 209.82 L 120 210 L 98.21 209.82 L 88.7 209.29 L 81.42 208.4 L 75.4 207.14 L 70.25 205.52 L 65.79 203.52 L 61.91 201.13 L 58.54 198.33 L 55.65 195.09 L 53.21 191.37 L 51.19 187.12 L 49.58 182.22 L 48.39 176.51 L 47.6 169.62 L 47.23 160.62 L 47.48 140 L 48.1 119.38 L 48.84 110.38 L 49.89 103.49 L 51.3 97.78 L 53.05 92.88 L 55.18 88.63 L 57.69 84.91 L 60.6 81.67 L 63.94 78.87 L 67.76 76.48 L 72.12 74.48 L 77.11 72.86 L 82.93 71.6 L 89.94 70.71 L 99.08 70.18 L 120 70 L 140.92 70.18 L 150.06 70.71 L 157.07 71.6 L 162.89 72.86 L 167.88 74.48 L 172.24 76.48 L 176.06 78.87 L 179.4 81.67 L 182.31 84.91 L 184.82 88.63 L 186.95 92.88 L 188.7 97.78 L 190.11 103.49 L 191.16 110.38 L 191.9 119.38 Z" fill="url(#orbiBody)" stroke="#64748B" stroke-width="2.5" />
+
+    <!-- Chest Badge -->
+    <rect x="106" y="180" width="28" height="9.5" rx="4.75" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.2" />
+    <circle cx="120" cy="184.75" r="2.8" fill="#FB923C" />
+
+    <!-- Visor -->
+    <path d="M 176 128 L 175.73 139.62 L 174.93 144.99 L 173.59 149.11 L 171.7 152.49 L 169.24 155.32 L 166.19 157.69 L 162.5 159.66 L 158.1 161.24 L 152.84 162.45 L 146.43 163.31 L 138.07 163.83 L 120 164 L 101.93 163.83 L 93.57 163.31 L 87.16 162.45 L 81.9 161.24 L 77.5 159.66 L 73.81 157.69 L 70.76 155.32 L 68.3 152.49 L 66.41 149.11 L 65.07 144.99 L 64.27 139.62 L 64 128 L 64.27 116.38 L 65.07 111.01 L 66.41 106.89 L 68.3 103.51 L 70.76 100.68 L 73.81 98.31 L 77.5 96.34 L 81.9 94.76 L 87.16 93.55 L 93.57 92.69 L 101.93 92.17 L 120 92 L 138.07 92.17 L 146.43 92.69 L 152.84 93.55 L 158.1 94.76 L 162.5 96.34 L 166.19 98.31 L 169.24 100.68 L 171.7 103.51 L 173.59 106.89 L 174.93 111.01 L 175.73 116.38 Z" fill="url(#orbiBezel)" />
+    <path d="M 172 128 L 171.75 138.32 L 171.01 143.1 L 169.76 146.77 L 168.01 149.77 L 165.72 152.29 L 162.89 154.4 L 159.47 156.14 L 155.38 157.54 L 150.5 158.62 L 144.54 159.39 L 136.78 159.85 L 120 160 L 103.22 159.85 L 95.46 159.39 L 89.5 158.62 L 84.62 157.54 L 80.53 156.14 L 77.11 154.4 L 74.28 152.29 L 71.99 149.77 L 70.24 146.77 L 68.99 143.1 L 68.25 138.32 L 68 128 L 68.25 117.68 L 68.99 112.9 L 70.24 109.23 L 71.99 106.23 L 74.28 103.71 L 77.11 101.6 L 80.53 99.86 L 84.62 98.46 L 89.5 97.38 L 95.46 96.61 L 103.22 96.15 L 120 96 L 136.78 96.15 L 144.54 96.61 L 150.5 97.38 L 155.38 98.46 L 159.47 99.86 L 162.89 101.6 L 165.72 103.71 L 168.01 106.23 L 169.76 109.23 L 171.01 112.9 L 171.75 117.68 Z" fill="url(#orbiVisor)" />
+
+    <!-- Curious Asymmetric Eyes (oO) -->
+    <g transform="translate(99, 130)">
+      <path d="M 8 0 L 7.84 3.43 L 7.35 5.06 L 6.52 6.2 L 5.32 6.98 L 3.61 7.45 L 0 7.6 L -3.61 7.45 L -5.32 6.98 L -6.52 6.2 L -7.35 5.06 L -7.84 3.43 L -8 0 L -7.84 -3.43 L -7.35 -5.06 L -6.52 -6.2 L -5.32 -6.98 L -3.61 -7.45 L 0 -7.6 L 3.61 -7.45 L 5.32 -6.98 L 6.52 -6.2 L 7.35 -5.06 L 7.84 -3.43 Z" fill="#38BDF8" />
+      <ellipse cx="-2.2" cy="-2.6" rx="2.2" ry="1.8" fill="#FFFFFF" opacity="0.9" />
+    </g>
+    <g transform="translate(141, 125)">
+      <path d="M 11.5 0 L 11.27 6.41 L 10.57 9.45 L 9.38 11.58 L 7.65 13.05 L 5.19 13.91 L 0 14.2 L -5.19 13.91 L -7.65 13.05 L -9.38 11.58 L -10.57 9.45 L -11.27 6.41 L -11.5 0 L -11.27 -6.41 L -10.57 -9.45 L -9.38 -11.58 L -7.65 -13.05 L -5.19 -13.91 L 0 -14.2 L 5.19 -13.91 L 7.65 -13.05 L 9.38 -11.58 L 10.57 -9.45 L 11.27 -6.41 Z" fill="#38BDF8" />
+      <ellipse cx="-3.2" cy="-4.8" rx="3" ry="2.6" fill="#FFFFFF" opacity="0.9" />
+    </g>
+
+    <!-- Visor Specular -->
+    <path d="M 79 108 C 96 97 132 95 156 104" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="3.5" stroke-linecap="round" />
+
+    <!-- Antenna -->
+    <ellipse cx="120" cy="70" rx="9" ry="3.8" fill="#475569" stroke="#CBD5E1" stroke-width="1.5" />
+    <path d="M 120 70 Q 124 49 128 30" fill="none" stroke="url(#orbiMetal)" stroke-width="4.5" stroke-linecap="round" />
+    <circle cx="128" cy="27" r="20" fill="url(#orbiAntennaHalo)" />
+    <circle cx="128" cy="27" r="9.5" fill="url(#orbiAntennaCore)" />
+    <ellipse cx="125" cy="24" rx="3" ry="2" fill="#FFFFFF" opacity="0.92" />
+  </g>
+
+  <!-- Floating ? -->
+  <text x="188" y="64" fill="#38BDF8" font-size="28" font-weight="900" font-family="system-ui, sans-serif">?</text>
+</svg>

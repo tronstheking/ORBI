@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Javier AI • Studio & Copiloto Creativo</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#7C3AED" />
+
+  <!-- PWA & Mobile Web App Meta Tags (iOS & Android) -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Javier AI" />
+  <link rel="apple-touch-icon" href="/Assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/Assets/icons/icon-192.png" />
+  <link rel="icon" type="image/svg+xml" href="/Assets/SVG/orbi-mascot.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            burgundy: {
+              DEFAULT: '#7C3AED',
+              deep: '#5B21B6',
+              rich: '#6D28D9',
+              light: '#8B5CF6',
+              soft: '#F3F0FF',
+              border: 'rgba(124, 58, 237, 0.18)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --burgundy: #7C3AED;
+      --burgundy-deep: #5B21B6;
+      --burgundy-rich: #6D28D9;
+      --burgundy-light: #8B5CF6;
+      --burgundy-soft: #F3F0FF;
+      --app-bg: #FAF9FF;
+    }
+
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 15%, #F5F3FF 0%, #E9E3FF 50%, #DDD6FE 100%);
+      color: #0F172A;
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    @media (max-width: 640px) {
+      .aaa-header {
+        padding-top: max(10px, env(safe-area-inset-top));
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .aaa-orbi-banner {
+        margin: 6px 10px 2px;
+        padding: 10px 12px;
+        border-radius: 22px;
+      }
+      .orbi-hero-stage-wrap {
+        width: 86px;
+        height: 86px;
+      }
+      .stitch-bottom-nav {
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+      }
+    }
+
+    /* AAA Lavender-Violet & Pure White Container */
+    .stitch-app-shell {
+      background: #FAF9FF;
+      box-shadow: 0 32px 72px -12px rgba(109, 40, 217, 0.22), 0 8px 24px -4px rgba(124, 58, 237, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Animaciones de Mascota */
+    @keyframes mascotFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes mascotThinking {
+      0%, 100% { transform: rotate(-3deg) scale(1); }
+      50% { transform: rotate(3deg) scale(1.05); }
+    }
+
+    .mascot-hero-anim {
+      animation: mascotFloat 3.5s ease-in-out infinite;
+    }
+
+    .mascot-thinking-anim {
+      animation: mascotThinking 1.8s ease-in-out infinite;
+    }
+
+    /* AAA Assistant Message Card (3D Soft-Clay, sin bordes duros) */
+    .stitch-assistant-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      border-top-left-radius: 8px;
+      box-shadow: 0 14px 34px -6px rgba(109, 40, 217, 0.09), 0 4px 12px rgba(15, 23, 42, 0.03), inset 0 2px 4px rgba(255, 255, 255, 1);
+      padding: 16px 20px;
+    }
+
+    /* AAA User Message Bubble en Violeta Real 3D */
+    .stitch-user-bubble {
+      background: linear-gradient(135deg, #9333EA 0%, #7C3AED 50%, #6D28D9 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      border-bottom-right-radius: 8px;
+      box-shadow: 0 12px 28px -4px rgba(109, 40, 217, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      padding: 13px 18px;
+    }
+
+    /* Chips de Atajo Rápido AAA */
+    .stitch-prompt-chip {
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4C1D95;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px -4px rgba(109, 40, 217, 0.10), 0 2px 6px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stitch-prompt-chip:hover {
+      background: #F5F3FF;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -4px rgba(109, 40, 217, 0.18);
+    }
+
+    /* Stitch Numbered Option Card (como 1, 2, 3 en la captura) */
+    .stitch-option-card {
+      background: #F3F0FF;
+      border: 1px solid rgba(124, 58, 237, 0.12);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .stitch-option-card:hover {
+      background: #FCE7EB;
+      border-color: #7C3AED;
+    }
+
+    /* AAA Floating Composer Pill */
+    .stitch-composer-pill {
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      box-shadow: 0 16px 38px -8px rgba(109, 40, 217, 0.14), 0 4px 12px rgba(0, 0, 0, 0.03), inset 0 2px 4px #FFFFFF;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stitch-composer-pill:focus-within {
+      box-shadow: 0 20px 42px -8px rgba(109, 40, 217, 0.22), 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    /* AAA Floating Bottom Dock */
+    .stitch-bottom-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      margin: 0 14px 12px;
+      box-shadow: 0 14px 34px -6px rgba(109, 40, 217, 0.14), 0 4px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .stitch-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #64748B;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 20px;
+      padding: 6px 12px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .stitch-nav-item.active {
+      color: #6D28D9;
+      background: #F3F0FF;
+      font-weight: 800;
+    }
+
+    .stitch-nav-item.active i {
+      stroke: #6D28D9;
+      stroke-width: 2.4;
+    }
+
+    /* Animación de Dictado por Voz */
+    .voice-recording {
+      animation: pulseRecord 1.2s infinite;
+      background: #E11D48 !important;
+    }
+
+    @keyframes pulseRecord {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+    }
+
+    /* Ondas de audio animadas estilo WhatsApp */
+    .voice-bar {
+      display: inline-block;
+      width: 3px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #7C3AED;
+      transition: height 0.08s ease;
+      animation: voiceWave 0.9s infinite ease-in-out;
+    }
+    .voice-bar-1 { animation-delay: 0.1s; }
+    .voice-bar-2 { animation-delay: 0.25s; }
+    .voice-bar-3 { animation-delay: 0.4s; }
+    .voice-bar-4 { animation-delay: 0.15s; }
+    .voice-bar-5 { animation-delay: 0.3s; }
+    .voice-bar-6 { animation-delay: 0.45s; }
+    .voice-bar-7 { animation-delay: 0.2s; }
+    .voice-bar-8 { animation-delay: 0.35s; }
+
+    @keyframes voiceWave {
+      0%, 100% { height: 4px; opacity: 0.4; }
+      50% { height: 18px; opacity: 1; }
+    }
+
+    /* ORBI Interactive Mascot Stages & Gestures */
+    /* AAA Header & Dreamy Hero Stage */
+    .aaa-header {
+      background: rgba(250, 249, 255, 0.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(237, 233, 254, 0.7);
+    }
+
+    .aaa-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 6px 16px -2px rgba(109, 40, 217, 0.10), 0 2px 4px rgba(0, 0, 0, 0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4C1D95;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .aaa-icon-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -2px rgba(109, 40, 217, 0.18);
+      color: #7C3AED;
+    }
+
+    .aaa-orbi-banner {
+      background: linear-gradient(145deg, #8B5CF6 0%, #A78BFA 45%, #DDD6FE 100%);
+      box-shadow: 0 16px 36px -10px rgba(109, 40, 217, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      border-radius: 28px;
+      margin: 10px 14px 4px;
+    }
+
+    .orbi-hero-stage-wrap {
+      position: relative;
+      width: 118px;
+      height: 118px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #F5F3FF 70%, #EDE9FE 100%);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 18px 36px -6px rgba(76, 29, 149, 0.32), inset 0 4px 10px rgba(255, 255, 255, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    #heroMascotStage {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    #heroMascotStage.orbi-away {
+      transform: translateX(95px) scale(0.35) rotate(18deg);
+      opacity: 0;
+    }
+
+    /* Escenarios vivos detrás de ORBI (10/10) */
+    #orbiSceneBackdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: background 0.6s ease, opacity 0.5s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .scene-gala { background: radial-gradient(circle at 50% 20%, #FDE68A 0%, #B45309 45%, #451A03 100%) !important; }
+    .scene-sleep { background: radial-gradient(circle at 75% 22%, #E0E7FF 0%, #312E81 42%, #0F172A 100%) !important; }
+    .scene-bath { background: radial-gradient(circle at 50% 30%, #E0F2FE 0%, #38BDF8 55%, #0284C7 100%) !important; }
+    .scene-space { background: radial-gradient(circle at 30% 25%, #38BDF8 0%, #1E1B4B 50%, #020617 100%) !important; }
+    .scene-magic { background: radial-gradient(circle at 50% 25%, #DDD6FE 0%, #6D28D9 55%, #2E1065 100%) !important; }
+    .scene-chef { background: radial-gradient(circle at 50% 25%, #FEF3C7 0%, #F97316 55%, #7C2D12 100%) !important; }
+
+    #heroMascotStage svg {
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.12));
+    }
+
+    .orbi-studio-stage-wrap {
+      position: relative;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.12) 0%, rgba(251, 146, 60, 0.06) 38%, rgba(8, 13, 26, 0.94) 78%),
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+      background-position: 0 0, -1px -1px, -1px -1px;
+      height: 280px;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .orbi-expr-glyph {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 7px;
+      background: #090e1a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      line-height: 1.25;
+      display: inline-block;
+    }
+
+    /* AAA Micro-animaciones elásticas */
+    @keyframes aaaMsgSpring {
+      0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+      65% { opacity: 1; transform: translateY(-2px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .aaa-msg-enter {
+      animation: aaaMsgSpring 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Scrollbars elegantes */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.18); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center p-0 md:p-3 lg:p-4 bg-[#F4F5F7] select-none md:select-auto">
+  <!-- ORBI Pro Splash Loading -->
+  <div id="orbiSplash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#312E81] text-white transition-opacity duration-500">
+    <style>
+      @keyframes splashFloat { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-10px); } }
+      @keyframes splashWave { 0%,100%{ transform: rotate(-18deg); } 50%{ transform: rotate(22deg); } }
+      @keyframes splashBar { 0%{ width: 12%; } 65%{ width: 82%; } 100%{ width: 100%; } }
+      .orbi-splash-float { animation: splashFloat 2.4s ease-in-out infinite; }
+      .orbi-splash-wave { transform-origin: 18px 54px; animation: splashWave 0.65s ease-in-out infinite; }
+      .orbi-splash-bar { animation: splashBar 1.35s cubic-bezier(0.22,1,0.36,1) forwards; }
+    </style>
+    <div class="relative flex items-center justify-center mb-5 orbi-splash-float">
+      <div class="absolute w-36 h-36 rounded-full bg-indigo-500/30 blur-2xl"></div>
+      <svg width="118" height="118" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="relative drop-shadow-2xl">
+        <!-- Antenna -->
+        <line x1="60" y1="22" x2="60" y2="10" stroke="#A5B4FC" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="60" cy="8" r="5" fill="#FB923C"/>
+        <!-- Waving Left Arm -->
+        <g class="orbi-splash-wave">
+          <rect x="8" y="42" width="14" height="24" rx="7" fill="#E2E8F0"/>
+        </g>
+        <!-- Right Arm -->
+        <rect x="98" y="54" width="14" height="24" rx="7" fill="#E2E8F0"/>
+        <!-- Body/Head -->
+        <rect x="24" y="22" width="72" height="66" rx="26" fill="#FFFFFF"/>
+        <!-- Visor -->
+        <rect x="33" y="34" width="54" height="36" rx="14" fill="#0F172A"/>
+        <!-- Happy Eyes -->
+        <path d="M44 50 Q49 44 54 50" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M66 50 Q71 44 76 50" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <!-- Blush -->
+        <circle cx="42" cy="57" r="3" fill="#F472B6" opacity="0.65"/>
+        <circle cx="78" cy="57" r="3" fill="#F472B6" opacity="0.65"/>
+        <!-- Shadow -->
+        <ellipse cx="60" cy="103" rx="26" ry="5" fill="#000000" opacity="0.28"/>
+      </svg>
+    </div>
+    <div class="text-xl font-bold tracking-tight mb-1">Hola, Javier! 👋</div>
+    <div class="text-xs text-indigo-200/80 mb-5 tracking-wide">Despertando a ORBI...</div>
+    <div class="w-44 h-1.5 bg-white/15 rounded-full overflow-hidden">
+      <div class="h-full bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 rounded-full orbi-splash-bar"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- CONTENEDOR PRINCIPAL ESTILO STITCH (MÓVIL / APP CENTRAL / DESKTOP)        -->
+  <!-- ========================================================================= -->
+  <div id="stitchAppContainer" class="w-full h-full max-w-xl md:max-w-2xl lg:max-w-3xl xl:max-w-4xl stitch-app-shell md:rounded-[36px] flex flex-col overflow-hidden relative border border-slate-200/80">
+
+    <!-- ======================================================================= -->
+    <!-- 1. STITCH TOP APP BAR (HEADER NATIVO CON MASCOTA, STATUS Y 3 ACCIONES)  -->
+    <!-- ======================================================================= -->
+    <header class="aaa-header px-5 py-3 flex items-center justify-between shrink-0 z-30">
+      
+      <!-- Left: Mascot Avatar + Online status + App Name & Subtitle -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openMascotModal()" title="Personalizar Mascota" class="relative w-11 h-11 rounded-full bg-[#0F172A] border-2 border-white p-0 flex items-center justify-center shadow-md shadow-violet-500/20 hover:scale-105 active:scale-95 transition cursor-pointer shrink-0">
+          <div class="w-full h-full rounded-full overflow-hidden flex items-center justify-center">
+            <div id="headerMascotStage" class="w-[165%] h-[165%] -mt-1 pointer-events-none shrink-0"></div>
+          </div>
+          <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white shadow-xs" title="En línea"></span>
+        </button>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-display font-extrabold text-[15px] tracking-tight text-slate-900 leading-tight">ORBI</h1>
+            <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase bg-violet-100 text-[#7C3AED]">TU PANA</span>
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">En línea • Tu mejor amigo</p>
+        </div>
+      </div>
+
+      <!-- Right: Minimalist 3D Floating Action Buttons -->
+      <div class="flex items-center gap-2">
+        <!-- Limpiar Conversación -->
+        <button onclick="clearCurrentChat()" title="Nueva charla" class="aaa-icon-btn">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Voz / Auto-TTS Toggle -->
+        <button id="toggleAudioResponseBtn" onclick="toggleAudioAutoResponse()" title="Respuesta por voz automática" class="aaa-icon-btn text-slate-400">
+          <i data-lucide="volume-x" id="audioResponseIcon" class="w-4 h-4"></i>
+        </button>
+
+        <!-- PWA Install Button -->
+        <button id="installPwaBtn" onclick="triggerPwaInstall()" title="Instalar en tu Celular" class="hidden px-3 py-1.5 rounded-full bg-[#7C3AED] text-white text-[11px] font-extrabold items-center gap-1 transition active:scale-95 shadow-md shadow-violet-500/30 hover:bg-[#5B21B6]">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Instalar</span>
+        </button>
+
+        <!-- Settings / Ajustes -->
+        <button onclick="openSettingsModal()" title="Ajustes" class="aaa-icon-btn">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================= -->
+    <!-- 2. VISTAS PRINCIPALES DEL ASISTENTE                                      -->
+    <!-- ======================================================================= -->
+    <main class="flex-1 flex flex-col min-h-0 relative overflow-hidden bg-[#FAFAF9]">
+
+      <!-- ===================================================================== -->
+      <!-- VISTA A: CONVERSACIÓN STITCH (CHAT STREAM + HERO + COMPOSER)          -->
+      <!-- ===================================================================== -->
+      <div id="view-chat" class="flex-1 flex flex-col min-h-0 overflow-hidden relative">
+
+        <!-- BARRA FIJA SIEMPRE VISIBLE DE ORBI (Estilo Dreamy Lavender AAA) -->
+        <div id="orbiLiveBar" class="aaa-orbi-banner px-4 sm:px-5 py-3.5 flex items-center gap-4 shrink-0 z-20">
+          <!-- Mascota Interactiva ORBI en Orbe 3D -->
+          <div class="relative shrink-0">
+            <div class="orbi-hero-stage-wrap">
+              <div id="orbiSceneBackdrop"></div>
+              <div id="heroMascotStage" title="Arrastra a ORBI, toca su visor o tira de su antena naranja"></div>
+            </div>
+            <span class="absolute top-1.5 right-1.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white shadow-sm" title="ORBI En línea"></span>
+            <!-- Globo de diálogo vivo sobre ORBI -->
+            <div id="orbiSpeechBubble" class="hidden aaa-msg-enter absolute -top-2 -right-3 px-2.5 py-1 rounded-full bg-white text-[#6D28D9] text-[10px] font-extrabold shadow-lg shadow-violet-900/20 border border-violet-100 whitespace-nowrap z-30 pointer-events-none">
+              Pensando...
+            </div>
+          </div>
+
+          <!-- Estado de ánimo decidido por ORBI + Botón de Trajes -->
+          <div class="flex-1 min-w-0 space-y-1.5 text-white">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="space-y-0.5 min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Ánimo de ORBI</span>
+                <span id="heroMascotStatusPill" class="inline-block px-3 py-0.5 rounded-full bg-white/95 text-[11px] font-extrabold text-[#6D28D9] shadow-sm truncate">
+                  Amigable • Bot Clásico
+                </span>
+              </div>
+              <button type="button" onclick="openMascotModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/40 text-white text-[11px] font-extrabold transition active:scale-95 shadow-sm shrink-0">
+                <i data-lucide="shirt" class="w-3.5 h-3.5"></i>
+                <span>Trajes</span>
+              </button>
+            </div>
+            <p class="text-[11px] text-white/90 leading-snug font-medium">
+              ORBI decide su propio ánimo en vivo. Toca su visor o tira de su antena.
+            </p>
+          </div>
+        </div>
+
+        <!-- CHAT SCROLL AREA -->
+        <div id="chatScrollArea" class="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-5 min-h-0">
+          
+          <!-- CHECK-IN DIARIO ESTILO GOOGLE GEMINI (NIVEL GOD) -->
+          <div id="stitchHeroGreeting" class="pt-5 pb-3 flex flex-col items-center justify-center text-center">
+            <h2 id="dailyCheckInTitle" class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight bg-gradient-to-r from-[#5B21B6] via-[#7C3AED] to-[#EC4899] bg-clip-text text-transparent">Qué hacemos hoy, Javier?</h2>
+            <p id="dailyCheckInSubtitle" class="text-xs sm:text-[13px] text-slate-500 mt-1.5 max-w-sm font-medium">Tu pana ORBI está activo. Cuéntame lo que quieras o mándame una foto.</p>
+
+            <!-- Stitch Prompt Chips Carousel / Row -->
+            <div class="flex items-center gap-2 overflow-x-auto max-w-full py-2.5 px-1 no-scrollbar mt-1.5">
+              <button onclick="fillPrompt('¿Cómo estuvo tu día hoy, mano? Te cuento cómo fue el mío')" class="stitch-prompt-chip shrink-0">
+                <i data-lucide="coffee" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>Cuéntame tu día</span>
+              </button>
+              <button onclick="fillPrompt('Ando un poco cansado hoy, vamos a hablar un rato')" class="stitch-prompt-chip shrink-0">
+                <i data-lucide="heart" class="w-3.5 h-3.5 text-[#7C3AED]"></i>
+                <span>Desahogarme</span>
+              </button>
+              <button onclick="fillPrompt('Tírame un chiste o algo para reírnos un rato')" class="stitch-prompt-chip shrink-0">
+                <i data-lucide="smile" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>Echar broma</span>
+              </button>
+              <button onclick="fillPrompt('ORBI, vamos a jugar piedra, papel o tijera o una trivia rápida')" class="stitch-prompt-chip shrink-0">
+                <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-[#7C3AED]"></i>
+                <span>Juguemos algo</span>
+              </button>
+              <button onclick="fillPrompt('ORBI, recomiéndame una canción o vibe musical para mi ánimo de ahorita')" class="stitch-prompt-chip shrink-0">
+                <i data-lucide="music" class="w-3.5 h-3.5 text-[#7C3AED]"></i>
+                <span>Vibe musical</span>
+              </button>
+              <button onclick="fillPrompt('Recuérdame mañana a las 10:00 am ')" class="stitch-prompt-chip shrink-0">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-[#7C3AED]"></i>
+                <span>+ Recordatorio personal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTENEDOR DINÁMICO DE MENSAJES (Generado por app.js estilo Stitch) -->
+          <div id="chatContainer" class="space-y-4">
+            <!-- Messages will be injected here -->
+          </div>
+
+        </div>
+
+        <!-- QUICK TOOLS POPUP DRAWER (Desplegable al hacer click en el clip) -->
+        <div id="quickToolsDrawer" class="hidden absolute bottom-20 left-4 right-4 bg-white/95 backdrop-blur-xl rounded-2xl p-3.5 border border-slate-200/90 shadow-2xl z-40 space-y-2.5 animate-fadeIn">
+          <div class="flex items-center justify-between pb-1.5 border-b border-slate-100">
+            <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="wrench" class="w-3.5 h-3.5 text-[#7C3AED]"></i> Herramientas de Javier Studio
+            </span>
+            <button onclick="toggleQuickTools()" class="text-slate-400 hover:text-slate-700">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="selectQuickTool('Recuérdame mañana a las 10:00 am reunión con ')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-[#F3F0FF] text-left border border-slate-100 hover:border-[#7C3AED] transition flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800 text-[11.5px]">+ Recordatorio</p>
+                <p class="text-[9.5px] text-slate-400">Alarma y WhatsApp</p>
+              </div>
+            </button>
+
+            <button onclick="selectQuickTool('Agrega a Trello TRABAJO: revisar entregas de ')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-[#F3F0FF] text-left border border-slate-100 hover:border-[#7C3AED] transition flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center shrink-0">
+                <i data-lucide="kanban" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800 text-[11.5px]">Tarea en Trello</p>
+                <p class="text-[9.5px] text-slate-400">TRABAJO o Javiert.dg</p>
+              </div>
+            </button>
+
+            <button onclick="selectQuickTool('Registra un gasto de $15 en almuerzo por Pago Móvil')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-[#F3F0FF] text-left border border-slate-100 hover:border-[#7C3AED] transition flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center shrink-0">
+                <i data-lucide="receipt" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800 text-[11.5px]">Anotar Gasto</p>
+                <p class="text-[9.5px] text-slate-400">Google Sheets</p>
+              </div>
+            </button>
+
+            <button onclick="selectQuickTool('¿Quiénes están completados en Clases 2026?')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-[#F3F0FF] text-left border border-slate-100 hover:border-[#7C3AED] transition flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center shrink-0">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800 text-[11.5px]">Clases 2026</p>
+                <p class="text-[9.5px] text-slate-400">Alumnos CTD</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- STITCH FLOATING COMPOSER & PRIVACY FOOTER -->
+        <div class="px-4 pb-3 pt-1 bg-gradient-to-t from-[#FAF9FF] via-[#FAF9FF] to-transparent shrink-0">
+
+          <!-- Vista previa de foto pegada/subida para ORBI -->
+          <div id="chatImagePreviewBar" class="hidden mb-2 px-3 py-2 rounded-2xl bg-white border border-violet-200/80 shadow-sm items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img id="chatImagePreviewImg" src="" alt="Vista previa" class="w-11 h-11 rounded-xl object-cover border border-violet-100 shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-800 truncate">Foto lista para ORBI 👁️</p>
+                <p class="text-[10px] text-slate-400">Escribe algo o envíala directo</p>
+              </div>
+            </div>
+            <button type="button" onclick="clearPendingChatImage()" class="w-7 h-7 rounded-full hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center transition shrink-0">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <input type="file" id="chatImageInput" accept="image/*" class="hidden" onchange="handleImageFileSelect(event)" />
+          
+          <!-- Floating Capsule Input (Modo Normal) -->
+          <form id="chatForm" onsubmit="handleChatSubmit(event)" class="stitch-composer-pill px-2.5 py-2 flex items-center gap-2">
+            <!-- Subir Foto para ORBI -->
+            <button type="button" onclick="document.getElementById('chatImageInput').click()" title="Enviar foto a ORBI" class="w-9 h-9 rounded-full bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center transition shrink-0 active:scale-90">
+              <i data-lucide="image" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Micro para Nota de Voz tipo WhatsApp -->
+            <button type="button" id="voiceBtn" onclick="toggleVoiceRecording()" title="Grabar nota de voz" class="w-9 h-9 rounded-full bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#7C3AED] flex items-center justify-center transition shrink-0 active:scale-90">
+              <i data-lucide="mic" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Modo Reunión (Audio Real) -->
+            <button type="button" id="meetingBtn" onclick="startMeetingRecording()" title="Modo Reunión (graba todo y arma minuta)" class="h-9 px-2.5 rounded-full bg-[#F5F3FF] hover:bg-[#EDE9FE] text-[#7C3AED] flex items-center gap-1 text-[11px] font-extrabold transition shrink-0 active:scale-95">
+              <i data-lucide="users" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Reunión</span>
+            </button>
+
+            <!-- Text Input -->
+            <textarea
+              id="chatInput"
+              rows="1"
+              placeholder="Escríbele a ORBI o manda una foto..."
+              class="flex-1 bg-transparent text-slate-900 placeholder-slate-400 text-[16px] sm:text-[13.5px] leading-snug focus:outline-none resize-none max-h-24 py-1.5 px-1"
+              onkeydown="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); handleChatSubmit(event); }"
+            ></textarea>
+
+            <!-- Solid 3D Violet Send Button -->
+            <button
+              type="submit"
+              id="sendBtn"
+              title="Enviar mensaje"
+              class="w-10 h-10 rounded-full bg-gradient-to-br from-[#9333EA] to-[#6D28D9] text-white flex items-center justify-center transition shadow-lg shadow-violet-600/35 shrink-0 active:scale-90 hover:brightness-110"
+            >
+              <i data-lucide="arrow-up" class="w-4 h-4 stroke-[2.8]"></i>
+            </button>
+          </form>
+
+          <!-- Floating Voice Recording Capsule (Modo Nota de Voz - WhatsApp/Telegram Style) -->
+          <div id="voiceRecordingPill" class="hidden stitch-composer-pill px-3 py-2 items-center justify-between gap-3 bg-white border border-[#7C3AED]/35 shadow-lg shadow-[#7C3AED]/10 transition-all">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <!-- Pulsing Recording Indicator -->
+              <div class="relative flex items-center justify-center w-5 h-5 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-600"></span>
+              </div>
+
+              <!-- Cronómetro -->
+              <span id="voiceTimer" class="font-mono text-xs font-bold text-slate-800 shrink-0 select-none">00:00</span>
+
+              <!-- Ondas de voz animadas -->
+              <div id="voiceWaveContainer" class="flex items-center gap-0.5 h-4.5 px-1 shrink-0">
+                <span class="voice-bar voice-bar-1"></span>
+                <span class="voice-bar voice-bar-2"></span>
+                <span class="voice-bar voice-bar-3"></span>
+                <span class="voice-bar voice-bar-4"></span>
+                <span class="voice-bar voice-bar-5"></span>
+                <span class="voice-bar voice-bar-6"></span>
+                <span class="voice-bar voice-bar-7"></span>
+                <span class="voice-bar voice-bar-8"></span>
+              </div>
+
+              <!-- Transcripción en vivo como subtítulo dinámico -->
+              <div id="voiceTranscriptPreview" class="text-xs text-slate-500 italic truncate flex-1 min-w-0 font-medium">
+                Escuchando a Javier...
+              </div>
+            </div>
+
+            <!-- Botones: Cancelar (Papelera) & Enviar (Flecha Vinotinto) -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="cancelVoiceRecording()"
+                title="Descartar nota de voz"
+                class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 flex items-center justify-center transition active:scale-95"
+              >
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+
+              <button
+                type="button"
+                onclick="sendVoiceRecording()"
+                title="Enviar nota de voz"
+                class="w-9 h-9 rounded-full bg-[#7C3AED] hover:bg-[#5B21B6] text-white flex items-center justify-center transition shadow-md shadow-[#7C3AED]/25 active:scale-95"
+              >
+                <i data-lucide="arrow-up" class="w-4 h-4 stroke-[2.8]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Meeting Recording Capsule (Modo Reunión Audio Real) -->
+          <div id="meetingRecordingPill" class="hidden stitch-composer-pill px-3.5 py-2 items-center justify-between gap-2.5 bg-white border border-violet-300 shadow-lg">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="relative flex h-3 w-3 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-600"></span>
+              </span>
+              <span class="text-xs font-extrabold text-[#6D28D9] truncate">Reunión en vivo</span>
+              <span id="meetingTimer" class="font-mono text-xs font-bold text-slate-700 shrink-0">00:00</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="cancelMeetingRecording()" title="Cancelar reunión" class="px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-bold transition">
+                Cancelar
+              </button>
+              <button type="button" onclick="finishMeetingRecording()" class="px-3.5 py-1.5 rounded-full bg-gradient-to-br from-[#9333EA] to-[#6D28D9] text-white text-xs font-extrabold shadow-md transition active:scale-95">
+                Finalizar y Armar Docs
+              </button>
+            </div>
+          </div>
+
+          <!-- Floating Voice Recording Capsule -->
+        </div>
+
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA B: MI DÍA HOY (RESUMEN, RECORDATORIOS & ACTIVIDAD)              -->
+      <!-- ===================================================================== -->
+      <div id="view-overview" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 min-h-0">
+        
+        <!-- Header con botón Volver al Chat -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900">Mi Día Hoy</h2>
+            <p class="text-xs text-slate-500">Resumen ejecutivo y recordatorios activos</p>
+          </div>
+          <button onclick="switchTab('chat')" class="px-3.5 py-1.5 rounded-full bg-[#F3F0FF] hover:bg-[#7C3AED] text-[#7C3AED] hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Volver al Chat
+          </button>
+        </div>
+
+        <!-- KPI Único: Recordatorios Personales (3D Violet Gradient Hero Card) -->
+        <div class="p-5 rounded-[26px] bg-gradient-to-br from-[#8B5CF6] via-[#7C3AED] to-[#6D28D9] text-white shadow-lg shadow-violet-600/25 flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-white/80">Recordatorios Activos</span>
+            <p id="kpiReminders" class="text-3xl font-extrabold text-white mt-0.5 leading-none">0</p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5">
+            <span id="bcvRateBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#6D28D9] text-[11px] font-extrabold shadow-xs">
+              BCV: Cargando...
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[10.5px] text-white font-bold">
+              <i data-lucide="sparkles" class="w-3 h-3"></i>
+              <span>En tiempo real</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Agenda de Recordatorios (3D Soft-Clay Card) -->
+        <div class="p-5 rounded-[26px] bg-white shadow-[0_14px_34px_-6px_rgba(109,40,217,0.08)] border border-white space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center shadow-2xs">
+                <i data-lucide="bell" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-extrabold text-slate-900">Agenda y Alarmas</h3>
+            </div>
+            <button onclick="fillPrompt('Recuérdame hoy a las ')" class="px-3 py-1 rounded-full bg-[#F3F0FF] hover:bg-[#7C3AED] text-[#7C3AED] hover:text-white text-xs font-extrabold transition">+ Nuevo</button>
+          </div>
+          <div id="remindersList" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Tablero TRABAJO en Vivo (3D Soft-Clay Card) -->
+        <div class="p-5 rounded-[26px] bg-white shadow-[0_14px_34px_-6px_rgba(109,40,217,0.08)] border border-white space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center shadow-2xs">
+                <i data-lucide="kanban" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-900">Tablero TRABAJO</h3>
+                <p class="text-[10.5px] text-slate-400 font-medium">Sincronizado en vivo</p>
+              </div>
+            </div>
+            <a href="https://trello.com/b/RzvkXGKL/trabajo" target="_blank" class="px-3 py-1 rounded-full bg-[#F3F0FF] hover:bg-[#7C3AED] text-[#7C3AED] hover:text-white text-[11px] font-extrabold transition">
+              Abrir ↗
+            </a>
+          </div>
+          <div id="overviewTrelloList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA C: TABLEROS TRELLO                                              -->
+      <!-- ===================================================================== -->
+      <div id="view-trello" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 min-h-0">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900">Tableros de Trello</h2>
+            <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+              <span id="trelloSyncStatus" class="font-medium text-emerald-800">Auto-sincronizado en vivo</span>
+              <span>• TRABAJO (CTD) & Javiert.dg</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="syncTrelloCards()" id="syncTrelloBtn" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#F3F0FF] border border-slate-200 text-xs font-bold text-slate-700 hover:text-[#7C3AED] flex items-center gap-1.5 shadow-xs transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sincronizar
+            </button>
+            <button onclick="switchTab('chat')" class="px-3.5 py-1.5 rounded-full bg-[#F3F0FF] hover:bg-[#7C3AED] text-[#7C3AED] hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Volver al Chat
+            </button>
+          </div>
+        </div>
+        <div id="trelloBoardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA D: CLASES 2026 (ALUMNOS ACADEMIA CTD)                           -->
+      <!-- ===================================================================== -->
+      <div id="view-clases" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 min-h-0">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900">Clases 2026 • Academia CTD</h2>
+            <p class="text-xs text-slate-500">Módulos, asistencia y estatus de alumnos</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="syncClasesSheet()" id="syncClasesBtn" class="px-3 py-1.5 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 shadow-xs">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sincronizar
+            </button>
+            <button onclick="switchTab('chat')" class="px-3.5 py-1.5 rounded-full bg-[#F3F0FF] hover:bg-[#7C3AED] text-[#7C3AED] hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Volver
+            </button>
+          </div>
+        </div>
+        <div id="clasesModulesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA E: FINANZAS & GOOGLE SHEETS                                     -->
+      <!-- ===================================================================== -->
+      <div id="view-sheets" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 min-h-0">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900">Finanzas & Google Sheets</h2>
+            <p class="text-xs text-slate-500">Hojas sincronizadas en tiempo real</p>
+          </div>
+          <button onclick="switchTab('chat')" class="px-3.5 py-1.5 rounded-full bg-[#F3F0FF] hover:bg-[#7C3AED] text-[#7C3AED] hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Volver al Chat
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="https://docs.google.com/spreadsheets/d/186WC087wpdDwwxTDihplkqG97J73mqVJlX5NAf_mhzg/edit" target="_blank" class="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-between hover:border-[#7C3AED] transition shadow-xs">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F3F0FF] text-[#7C3AED]">Sheet Maestro</span>
+              <p class="text-sm font-bold text-slate-900 mt-1">Centro de Control 2026</p>
+              <p class="text-[11px] text-slate-500">Agenda • Finanzas • Bitácora</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-[#7C3AED]"></i>
+          </a>
+
+          <a href="https://docs.google.com/spreadsheets/d/1hkmR3GsFEzDDygCSBZtpNx3uWgZFFl6n06VbJtvePxg/edit" target="_blank" class="p-4 rounded-2xl bg-white border border-slate-200/80 flex items-center justify-between hover:border-[#7C3AED] transition shadow-xs">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">Histórico</span>
+              <p class="text-sm font-bold text-slate-900 mt-1">Control de Gastos Diarios</p>
+              <p class="text-[11px] text-slate-500">Gastos personales USD</p>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-700"></i>
+          </a>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Últimos Movimientos Registrados</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-100 text-slate-400 font-bold">
+                  <th class="py-2 px-2">Fecha</th>
+                  <th class="py-2 px-2">Tipo</th>
+                  <th class="py-2 px-2">Concepto</th>
+                  <th class="py-2 px-2 text-right">Monto</th>
+                </tr>
+              </thead>
+              <tbody id="financeTableBody" class="divide-y divide-slate-100">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA F: HISTORIAL DEDICADO                                           -->
+      <!-- ===================================================================== -->
+      <div id="view-historial" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 min-h-0">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-slate-900">Bitácora IA</h2>
+            <p class="text-xs text-slate-500">Historial completo de conversaciones y comandos</p>
+          </div>
+          <button onclick="switchTab('chat')" class="px-3.5 py-1.5 rounded-full bg-[#F3F0FF] hover:bg-[#7C3AED] text-[#7C3AED] hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Volver al Chat
+          </button>
+        </div>
+        <div id="historialDedicatedContainer" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ======================================================================= -->
+    <!-- 3. STITCH BOTTOM NAVIGATION BAR (COMO EN LA CAPTURA DE STITCH)          -->
+    <!-- ======================================================================= -->
+    <nav class="stitch-bottom-nav px-3 py-2 flex items-center justify-around shrink-0 z-30">
+      
+      <!-- Tab 1: Chat (Active por defecto) -->
+      <button onclick="switchTab('chat')" id="nav-chat" class="stitch-nav-item active flex-1 py-1">
+        <i data-lucide="message-square" class="w-5 h-5"></i>
+        <span>Chat</span>
+      </button>
+
+      <!-- Tab 2: Mi Día (Recordatorios y Notas personales) -->
+      <button onclick="switchTab('overview')" id="nav-overview" class="stitch-nav-item flex-1 py-1">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span>Mi Día</span>
+      </button>
+
+    </nav>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL DE ALARMA SONORA EN PANTALLA                                        -->
+  <!-- ========================================================================= -->
+  <div id="alarmModal" class="fixed inset-0 bg-black/40 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center border border-slate-100 shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-[#7C3AED] flex items-center justify-center mx-auto mb-3.5 shadow-lg shadow-[#7C3AED]/35">
+        <i data-lucide="bell-ring" class="w-8 h-8 text-white"></i>
+      </div>
+      <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase bg-[#F3F0FF] text-[#7C3AED]">Recordatorio Activo</span>
+      <h3 id="alarmModalTitle" class="text-xl font-display font-extrabold text-slate-900 mt-2.5">Reunión</h3>
+      <p id="alarmModalBody" class="text-sm text-slate-600 mt-1">Es la hora programada.</p>
+      <div class="mt-5">
+        <button onclick="dismissAlarm()" class="w-full py-3 rounded-full bg-[#7C3AED] hover:bg-[#5B21B6] text-white font-bold text-sm shadow-md shadow-[#7C3AED]/30 transition active:scale-95">
+          Entendido • Detener Alarma
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL DE CONFIGURACIÓN & APIS                                             -->
+  <!-- ========================================================================= -->
+  <div id="settingsModal" class="fixed inset-0 bg-black/40 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border border-slate-200 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-[#F3F0FF] flex items-center justify-center text-[#7C3AED]">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm text-slate-900">Conexiones de Javier Studio</h3>
+            <p class="text-[11px] text-slate-500">Google AI Studio, Telegram & WhatsApp</p>
+          </div>
+        </div>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveSettings(event)" class="space-y-3.5 mt-4 text-xs">
+        <div class="p-4 rounded-2xl bg-[#FCF8F9] border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-[#7C3AED]"></i> Google AI Studio (Gemini API)
+            </label>
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-[11px] text-[#7C3AED] font-bold hover:underline">
+              Abrir AI Studio ↗
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="password" id="cfgGeminiKey" placeholder="Clave AI Studio activa" class="sm:col-span-2 w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-[#7C3AED] focus:outline-none font-mono text-xs" />
+            <select id="cfgGeminiModel" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-[#7C3AED] focus:outline-none text-xs">
+              <option value="gemini-3.8-flash">gemini-3.8-flash (Recomendado)</option>
+              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
+              <option value="gemini-4-argon">gemini-4-argon</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span id="geminiVerifyMsg" class="text-[11px] text-[#7C3AED] font-semibold">✓ Conectado a Google AI Studio.</span>
+            <button type="button" onclick="verifyGeminiKey()" class="px-3.5 py-1.5 rounded-full bg-[#7C3AED] hover:bg-[#5B21B6] text-white font-bold text-xs transition">
+              Verificar Key
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#FCF8F9] border border-slate-200 space-y-2">
+          <label class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="send" class="w-4 h-4 text-[#7C3AED]"></i> Alertas vía Telegram Bot
+          </label>
+          <input type="text" id="cfgTelegramToken" placeholder="Bot Token (@BotFather)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-[#7C3AED] focus:outline-none" />
+          <input type="text" id="cfgTelegramChatId" placeholder="Tu Chat ID (@userinfobot)" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-[#7C3AED] focus:outline-none" />
+        </div>
+
+        <!-- Trello API Direct Sync -->
+        <div class="p-4 rounded-2xl bg-[#FCF8F9] border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="font-bold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="kanban" class="w-4 h-4 text-[#7C3AED]"></i> Trello API (Sincronización en Vivo 24/7)
+            </label>
+            <a href="https://trello.com/app-key" target="_blank" class="text-[11px] text-[#7C3AED] font-bold hover:underline">
+              Obtener Key & Token ↗
+            </a>
+          </div>
+          <p class="text-[10.5px] text-slate-500">Permite que cualquier tarjeta que crees en Trello web o móvil se sincronice en vivo automáticamente.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="text" id="cfgTrelloKey" placeholder="Trello API Key" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-[#7C3AED] focus:outline-none font-mono text-xs" />
+            <input type="password" id="cfgTrelloToken" placeholder="Trello Token" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-[#7C3AED] focus:outline-none font-mono text-xs" />
+          </div>
+        </div>
+
+        <!-- Google Docs Webhook (Apps Script) -->
+        <div class="p-4 rounded-2xl bg-[#FCF8F9] border border-slate-200 space-y-2">
+          <label class="font-bold text-slate-900 flex items-center gap-1.5">
+            <i data-lucide="file-text" class="w-4 h-4 text-[#7C3AED]"></i> Google Docs Automático (Apps Script URL)
+          </label>
+          <input type="url" id="cfgGoogleDocsWebhook" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-slate-900 focus:border-[#7C3AED] focus:outline-none font-mono text-xs" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">Cancelar</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-[#7C3AED] hover:bg-[#5B21B6] text-white font-extrabold shadow-md shadow-[#7C3AED]/25">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DE MEMORIA A LARGO PLAZO & APRENDIZAJE ADAPTATIVO ("CEREBRO")     -->
+  <!-- ======================================================================= -->
+  <div id="memoryModal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center">
+            <i data-lucide="brain" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-lg text-slate-900 leading-tight">Cerebro de Javier</h3>
+            <p class="text-[11px] text-slate-500">Memoria persistente y red neuronal de mimetismo de estilo</p>
+          </div>
+        </div>
+        <button onclick="closeMemoryModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Tabs: Recuerdos vs ADN de Voz -->
+      <div class="flex items-center gap-2 pt-2.5 pb-2 border-b border-slate-100 shrink-0">
+        <button
+          id="tabBtnMemories"
+          onclick="switchBrainTab('memories')"
+          class="flex-1 py-1.5 px-3 rounded-xl bg-[#F3F0FF] text-[#7C3AED] font-extrabold text-xs transition flex items-center justify-center gap-1.5 border border-[#7C3AED]/20"
+        >
+          <i data-lucide="brain" class="w-3.5 h-3.5"></i>
+          <span>Recuerdos & Reglas</span>
+        </button>
+        <button
+          id="tabBtnStyleDNA"
+          onclick="switchBrainTab('styleDNA')"
+          class="flex-1 py-1.5 px-3 rounded-xl bg-slate-100 hover:bg-[#F3F0FF] text-slate-600 hover:text-[#7C3AED] font-bold text-xs transition flex items-center justify-center gap-1.5 border border-transparent"
+        >
+          <i data-lucide="dna" class="w-3.5 h-3.5"></i>
+          <span>🧬 ADN de Voz & Mimetismo</span>
+        </button>
+      </div>
+
+      <!-- SECCIÓN A: RECUERDOS (Por defecto) -->
+      <div id="brainSectionMemories" class="flex-1 flex flex-col min-h-0">
+        <!-- Add Memory Form -->
+        <form onsubmit="handleMemorySubmit(event)" class="pt-3 pb-3 shrink-0 border-b border-slate-100">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="newMemCategory" class="bg-[#FCF8F9] border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:border-[#7C3AED] focus:outline-none shrink-0">
+              <option value="visual_style">🎨 Criterio Visual</option>
+              <option value="business_rules">💼 Negocio & Precios</option>
+              <option value="teaching_ctd">🎓 Clases CTD</option>
+              <option value="personal_habits">⏰ Hábitos & Tono</option>
+            </select>
+            <input
+              type="text"
+              id="newMemFact"
+              placeholder="Enseñar algo nuevo (ej: Mis carruseles deben tener máximo 5 slides)..."
+              class="flex-1 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:border-[#7C3AED] focus:outline-none"
+              required
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-[#7C3AED] hover:bg-[#5B21B6] text-white text-xs font-bold transition shadow-xs shrink-0"
+            >
+              + Aprender
+            </button>
+          </div>
+        </form>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-1.5 py-2.5 overflow-x-auto no-scrollbar shrink-0 text-xs">
+          <button onclick="filterMemories('all')" class="mem-filter-btn px-3 py-1 rounded-full bg-[#7C3AED] text-white font-bold" data-cat="all">Todos</button>
+          <button onclick="filterMemories('visual_style')" class="mem-filter-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-[#F3F0FF] text-slate-600 hover:text-[#7C3AED] font-semibold" data-cat="visual_style">🎨 Visual</button>
+          <button onclick="filterMemories('business_rules')" class="mem-filter-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-[#F3F0FF] text-slate-600 hover:text-[#7C3AED] font-semibold" data-cat="business_rules">💼 Negocio</button>
+          <button onclick="filterMemories('teaching_ctd')" class="mem-filter-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-[#F3F0FF] text-slate-600 hover:text-[#7C3AED] font-semibold" data-cat="teaching_ctd">🎓 CTD</button>
+          <button onclick="filterMemories('personal_habits')" class="mem-filter-btn px-3 py-1 rounded-full bg-slate-100 hover:bg-[#F3F0FF] text-slate-600 hover:text-[#7C3AED] font-semibold" data-cat="personal_habits">⏰ Hábitos</button>
+        </div>
+
+        <!-- Memories Scrollable List -->
+        <div id="memoryListContainer" class="flex-1 overflow-y-auto space-y-2 py-2 pr-1 min-h-0">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+
+      <!-- SECCIÓN B: ADN DE VOZ Y MIMETISMO NEURONAL -->
+      <div id="brainSectionStyleDNA" class="hidden flex-1 overflow-y-auto py-3 space-y-4 min-h-0 pr-1">
+        
+        <!-- Info Banner -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#F3F0FF] to-white border border-[#7C3AED]/15 flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-[#7C3AED] text-white flex items-center justify-center shrink-0 shadow-xs mt-0.5">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+          </div>
+          <div class="text-xs text-slate-700 leading-relaxed">
+            <strong class="text-slate-900 font-extrabold block">Red Neuronal de Mimetismo en Tiempo Real</strong>
+            El algoritmo analiza cómo escribes tú y calibra la cadencia, concisión y vocabulario del asistente para hablar exactamente en tu misma frecuencia.
+          </div>
+        </div>
+
+        <!-- Gauges / Sliders de Ponderación Neuronal -->
+        <div class="p-4 rounded-2xl bg-[#FCF8F9] border border-slate-200/80 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#7C3AED]"></i> Ponderaciones de Estilo
+            </span>
+            <span id="dnaStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+              Calibrado Automáticamente
+            </span>
+          </div>
+
+          <!-- Slider 1: Directness / Concisión -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span>⚡ Nivel de Concisión (Directo al grano)</span>
+              <span id="labelDirectness" class="font-extrabold text-[#7C3AED]">88%</span>
+            </div>
+            <input
+              type="range"
+              id="sliderDirectness"
+              min="0.2"
+              max="1.0"
+              step="0.02"
+              value="0.88"
+              oninput="handleSliderChange()"
+              class="w-full accent-[#7C3AED] cursor-pointer"
+            />
+            <p class="text-[10px] text-slate-400">Elimina rodeos corporativos y saludos huecos; va directo a la solución.</p>
+          </div>
+
+          <!-- Slider 2: Creatividad / Dirección de Arte -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span>🎨 Criterio Visual & Creativo</span>
+              <span id="labelCreativity" class="font-extrabold text-[#7C3AED]">85%</span>
+            </div>
+            <input
+              type="range"
+              id="sliderCreativity"
+              min="0.2"
+              max="1.0"
+              step="0.02"
+              value="0.85"
+              oninput="handleSliderChange()"
+              class="w-full accent-[#7C3AED] cursor-pointer"
+            />
+            <p class="text-[10px] text-slate-400">Enfoque de alto valor: propuestas disruptivas en diseño e IA.</p>
+          </div>
+
+          <!-- Slider 3: Complicidad & Tono Relajado -->
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span>💬 Naturalidad & Chispa Caraqueña</span>
+              <span id="labelHumor" class="font-extrabold text-[#7C3AED]">60%</span>
+            </div>
+            <input
+              type="range"
+              id="sliderHumor"
+              min="0.1"
+              max="1.0"
+              step="0.02"
+              value="0.60"
+              oninput="handleSliderChange()"
+              class="w-full accent-[#7C3AED] cursor-pointer"
+            />
+            <p class="text-[10px] text-slate-400">Habla de tú a tú como un colega cercano sin caer en formalidades rígidas.</p>
+          </div>
+        </div>
+
+        <!-- Vocabulario & Modismos Detectados -->
+        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="tag" class="w-3.5 h-3.5 text-[#7C3AED]"></i> Vocabulario y Expresiones Aprendidas
+            </span>
+            <span class="text-[10.5px] text-slate-400 font-medium">Auto-detectado</span>
+          </div>
+          
+          <div id="dnaVocabContainer" class="flex flex-wrap gap-1.5 pt-1">
+            <!-- Badges rendered by app.js -->
+          </div>
+
+          <!-- Add custom phrase -->
+          <form onsubmit="handleAddVocabWord(event)" class="flex gap-2 pt-2">
+            <input
+              type="text"
+              id="newVocabInput"
+              placeholder="Añadir modismo o palabra (ej: brutal, de una)..."
+              class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs text-slate-800 placeholder-slate-400 focus:border-[#7C3AED] focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-[#F3F0FF] text-[#7C3AED] text-xs font-bold transition border border-slate-200"
+            >
+              + Añadir
+            </button>
+          </form>
+        </div>
+
+        <!-- Save Button -->
+        <div class="flex justify-end pt-1">
+          <button
+            onclick="saveDnaCalibration()"
+            class="px-5 py-2 rounded-full bg-[#7C3AED] hover:bg-[#5B21B6] text-white font-extrabold text-xs transition shadow-md shadow-[#7C3AED]/25"
+          >
+            Guardar Calibración
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer Info -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+        <span>💡 El asistente consulta estos recuerdos antes de responderte.</span>
+        <button type="button" onclick="closeMemoryModal()" class="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL DE ESTUDIO ORBI: MASCOTA, 16 GESTOS, 6 TRAJES Y FÍSICA DE RESORTES -->
+  <!-- ======================================================================= -->
+  <div id="mascotModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-100 max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-[#F3F0FF] text-[#7C3AED] flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900 leading-tight">Estudio ORBI • Mascota & Gestos</h3>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span id="studioStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F3F0FF] text-[#7C3AED] border border-[#7C3AED]/20">
+                Amigable • Bot Clásico
+              </span>
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="closeMascotModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="flex-1 overflow-y-auto py-3.5 space-y-4 min-h-0 pr-1">
+        <!-- Dark Cosmic Showcase Stage (Full Bloom / Neon Contrast) -->
+        <div class="orbi-studio-stage-wrap flex flex-col items-center justify-between">
+          <div id="studioMascotStage" class="w-full flex-1 min-h-0 max-w-[320px] mx-auto"></div>
+          <p class="text-[10.5px] text-slate-400 text-center pb-1 select-none">
+            ORBI decide su propio ánimo • Arrastra su cuerpo • Toca el visor • Tira de su antena naranja
+          </p>
+        </div>
+
+        <!-- 6 Outfits Grid -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">6 Trajes / Outfits</h4>
+            <span class="text-[11px] text-slate-400">Teclas rápidas 1–6</span>
+          </div>
+          <div id="studioOutfitGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Springy Motion Physics Controls -->
+        <div class="p-4 rounded-2xl bg-[#FCF8F9] border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#7C3AED]"></i> Física Armónica de Resortes
+            </h4>
+            <button type="button" onclick="resetMascotPhysics()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-[#F3F0FF] border border-slate-200 text-[11px] font-bold text-slate-600 hover:text-[#7C3AED] transition">
+              Resetear Resortes
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                <label for="sliderMascotStiffness">⚡ Rapidez del Resorte</label>
+                <span id="valMascotStiffness" class="font-mono font-extrabold text-[#7C3AED]">1.00x</span>
+              </div>
+              <input id="sliderMascotStiffness" type="range" min="0.5" max="2.0" step="0.05" value="1.0" oninput="handleMascotPhysicsSlider()" class="w-full accent-[#7C3AED] cursor-pointer" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                <label for="sliderMascotBounce">🫧 Rebote & Gelatina</label>
+                <span id="valMascotBounce" class="font-mono font-extrabold text-[#7C3AED]">1.00x</span>
+              </div>
+              <input id="sliderMascotBounce" type="range" min="0.5" max="2.0" step="0.05" value="1.0" oninput="handleMascotPhysicsSlider()" class="w-full accent-[#7C3AED] cursor-pointer" />
+            </div>
+          </div>
+
+          <p class="text-[10.5px] text-slate-400">Espacio: Saltar • D: Bailar • R: Sorpresa • 1–6: Trajes • Esc: Cerrar</p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+        <span>✨ ORBI reacciona automáticamente a tu chat, voz, alarmas y likes.</span>
+        <button type="button" onclick="closeMascotModal()" class="px-4 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/mascot.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

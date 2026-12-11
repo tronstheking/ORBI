@@ -1,0 +1,48 @@
+{
+  "name": "Javier AI Studio • Copiloto Creativo",
+  "short_name": "Javier AI",
+  "description": "Copiloto Ejecutivo, Mentor Creativo y Socio de Javier Enrique Bello Pérez",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAFAF9",
+  "theme_color": "#72092C",
+  "lang": "es-VE",
+  "icons": [
+    {
+      "src": "/Assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/Assets/SVG/orbi-mascot.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["productivity", "design", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Chat Asistente",
+      "short_name": "Chat",
+      "description": "Conversar con Javier AI",
+      "url": "/",
+      "icons": [{ "src": "/Assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
